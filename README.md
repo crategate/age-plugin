@@ -20,10 +20,19 @@ Coverage is therefore best-effort. A profile stays unknown until X loads its met
 
 Mutual counts use these definitions:
 
-- **Mutual followers:** people you follow who also follow the account. Open X's “Followers you know” view to populate this data.
-- **Mutual following:** your followers whom the account follows. Populate your followers list and the account's following list in the same browser.
+- **Mutual followers:** people you follow who also follow the account.
+- **Mutual following:** your followers whom the account follows.
 
-Partial lists can prove that an account meets an exception threshold. They cannot prove that the account falls below it. Switching X accounts clears viewer-specific social data from the cache.
+To enable the mutual-follower exception for an account:
+
+1. Open the account's X profile while logged in and keep the extension enabled.
+2. Select the **Followed by …** / **Followers you know** link. X shows this link only when applicable.
+3. Load enough listed accounts to reach your configured threshold. Scroll the list if necessary.
+4. Return to the timeline or thread. The extension re-evaluates the account automatically.
+
+For mutual following, open your own followers list and the account's following list. Load enough entries to establish the configured number of intersections.
+
+Partial lists can prove that an account meets an exception threshold. They cannot prove that the account falls below it. Captured social data is stored locally and shared across reloads and windows in the same browser profile. Switching X accounts clears viewer-specific social data from the cache.
 
 ## X terms and account risk
 
