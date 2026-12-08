@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Age Filter settings</title>
+  </head>
+  <body>
+    <main class="options-page">
+      <header>
+        <p class="eyebrow">X ACCOUNT AGE FILTER</p>
+        <h1>Filter settings</h1>
+        <p class="muted">All settings and profile metadata stay in this browser.</p>
+      </header>
+
+      <form id="settings-form">
+        <section class="settings-section">
+          <h2>Age filter</h2>
+          <label class="check-row"><input id="enabled" type="checkbox" /> Enable filtering</label>
+          <label>Hide accounts younger than</label>
+          <div class="inline-fields">
+            <input id="minimum-age" type="number" min="0" max="36500" step="1" required />
+            <select id="age-unit" aria-label="Age unit">
+              <option value="days">days</option>
+              <option value="months">months</option>
+              <option value="years">years</option>
+            </select>
+          </div>
+          <label for="unknown-age">When account age is unavailable</label>
+          <select id="unknown-age">
+            <option value="show">Show the account or activity</option>
+            <option value="hide">Hide it</option>
+          </select>
+          <label class="check-row"><input id="show-placeholders" type="checkbox" /> Show placeholders with “Show anyway”</label>
+        </section>
+
+        <section class="settings-section">
+          <h2>Exceptions</h2>
+          <p class="muted">Either mutual threshold can exempt a young account. Set a threshold to 0 to disable it.</p>
+          <div class="two-columns">
+            <div>
+              <label for="mutual-followers">Minimum mutual followers</label>
+              <input id="mutual-followers" type="number" min="0" max="1000000" step="1" />
+              <small>People you follow who also follow the account.</small>
+            </div>
+            <div>
+              <label for="mutual-following">Minimum mutual following</label>
+              <input id="mutual-following" type="number" min="0" max="1000000" step="1" />
+              <small>Your followers whom the account follows.</small>
+            </div>
+          </div>
+          <label for="allowlist">Always allow these accounts</label>
+          <textarea id="allowlist" rows="5" placeholder="@example, https://x.com/another"></textarea>
+          <small>Separate handles with commas, spaces, or new lines.</small>
+        </section>
+
+        <section class="settings-section notice">
+          <h2>Metadata coverage</h2>
+          <p>This version learns from responses X already loads. It makes no extra X API requests. Unknown profiles stay visible by default.</p>
+          <p>Mutual counts become available after X loads the relevant followers, following, or “Followers you know” views. Counts from partial lists can prove an exception but cannot prove its absence.</p>
+          <p>X does not support its internal web GraphQL interface for extensions. Its terms restrict unauthorized scraping and unpublished-interface access. Review the <a href="https://x.com/en/tos" target="_blank" rel="noreferrer">X Terms</a> before use.</p>
+        </section>
+
+        <footer class="button-row">
+          <button id="clear-cache" class="secondary" type="button">Clear profile cache</button>
+          <span id="save-status" class="status" role="status"></span>
+          <button class="primary" type="submit">Save settings</button>
+        </footer>
+      </form>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

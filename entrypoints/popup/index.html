@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Account Age Filter</title>
+  </head>
+  <body class="popup-body">
+    <main class="popup">
+      <header class="popup-header">
+        <div>
+          <h1>Account Age Filter</h1>
+          <p>Local filtering for X</p>
+        </div>
+        <label class="toggle" aria-label="Enable account age filter">
+          <input id="enabled" type="checkbox" />
+          <span></span>
+        </label>
+      </header>
+
+      <section class="compact-section">
+        <label>Hide accounts younger than</label>
+        <div class="inline-fields">
+          <input id="minimum-age" type="number" min="0" max="36500" step="1" required />
+          <select id="age-unit" aria-label="Age unit">
+            <option value="days">days</option>
+            <option value="months">months</option>
+            <option value="years">years</option>
+          </select>
+        </div>
+        <p id="save-status" class="status" role="status"></p>
+      </section>
+
+      <section class="diagnostics" aria-label="Current tab diagnostics">
+        <div><span>Hidden</span><strong id="hidden">—</strong></div>
+        <div><span>Classified</span><strong id="classified">—</strong></div>
+        <div><span>Unknown</span><strong id="unknown">—</strong></div>
+        <div><span>Cached profiles</span><strong id="cached">—</strong></div>
+      </section>
+      <p id="tab-status" class="muted"></p>
+
+      <footer class="button-row">
+        <button id="rescan" class="secondary" type="button">Rescan</button>
+        <button id="options" class="primary" type="button">Exceptions & settings</button>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
